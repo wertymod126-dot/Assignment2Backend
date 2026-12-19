@@ -8,7 +8,16 @@ let profiles = [
     }
 ];
 
+let nextId = 0;
+
 const findAll = () => profiles;
+
 const findById = id => profiles.find(profile => profile.id === id);
 
-module.exports = { findById, findAll };
+const create = ({name, email, title, bio}) => {
+    const profile = { id: nextId++, name, email, title, bio };
+    profiles.push(profile);
+    return profile;
+}
+
+module.exports = { findById, findAll, create };
