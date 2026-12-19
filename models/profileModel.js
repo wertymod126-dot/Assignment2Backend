@@ -20,4 +20,16 @@ const create = ({name, email, title, bio}) => {
     return profile;
 }
 
-module.exports = { findById, findAll, create };
+const update = (id, {name,email,title,bio}) => {
+
+    const index = profiles.findIndex(profile => profile.id === id);
+    if (index === -1) {
+        return null;
+    }
+
+    profiles[index] = { id, name, email, title, bio };
+    return profiles[index];
+
+}
+
+module.exports = { findById, findAll, create, update };

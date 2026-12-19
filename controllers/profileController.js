@@ -20,4 +20,15 @@ const createProfile = (req, res) => {
     res.status(201).json(profile);
 }
 
-module.exports = { getProfileById, getAllProfiles, createProfile };
+const updateProfile = (req, res) => {
+    const id = Number(req.params.id);
+    const profile = Profile.update(id, req.body);
+
+    if (!profile) {
+        return res.status(404).json({ error: 'Profile Not Found' });
+    }
+
+    res.status(200).json(profile);
+}
+
+module.exports = { getProfileById, getAllProfiles, createProfile, updateProfile };
