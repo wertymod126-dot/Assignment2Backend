@@ -32,4 +32,15 @@ const update = (id, {name,email,title,bio}) => {
 
 }
 
-module.exports = { findById, findAll, create, update };
+const remove = (id) => {
+    const index = profiles.findIndex(profile => profile.id === id);
+
+    if (index === -1) {
+        return null;
+    }
+
+    profiles.splice(index, 1);
+    return true;
+}
+
+module.exports = { findById, findAll, create, update, remove };

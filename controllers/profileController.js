@@ -31,4 +31,14 @@ const updateProfile = (req, res) => {
     res.status(200).json(profile);
 }
 
-module.exports = { getProfileById, getAllProfiles, createProfile, updateProfile };
+const removeProfile = (req, res) => {
+    const id = Number(req.params.id);
+    const deleted = Profile.remove(id);
+
+    if (!deleted) {
+        return res.status(404).json({ error: 'Profile Not Found' });
+    }
+    res.status(200).json({ message: 'Profile Deleted' });
+}
+
+module.exports = { getProfileById, getAllProfiles, createProfile, updateProfile, removeProfile };
