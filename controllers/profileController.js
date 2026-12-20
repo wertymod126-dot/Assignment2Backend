@@ -9,7 +9,7 @@ const getProfileById = (req, res) => {
     const profile = Profile.findById(id);
 
     if (!profile) {
-        res.status(404).json({ error: 'Profile Not Found' });
+        return res.status(404).json({ error: 'Profile Not Found' });
     }
 
     res.status(200).json(profile);

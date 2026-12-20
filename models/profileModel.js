@@ -8,7 +8,7 @@ let profiles = [
     }
 ];
 
-let nextId = 0;
+let nextId = 2;
 
 const findAll = () => profiles;
 
