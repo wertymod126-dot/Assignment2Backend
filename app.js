@@ -22,9 +22,14 @@ app.use((err, req, res, next) => {
         return res.status(400).json({ error: 'Invalid JSON in request body' });
     }
 
+    if (err.code = '23505') {
+        return res.status(409).json({error: 'A profile with this email already exists'});
+    }
+
     console.error(err);
     res.status(500).json({ error: 'Internal Server Error' });
 });
+
 
 const startServer = async () => {
     try {

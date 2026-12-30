@@ -9,7 +9,7 @@ const getProfileById = async (req, res) => {
     const id = req.params.id;
     const profile =  await Profile.findById(id);
     if (!profile) {
-        res.status(404).json({error: 'Profile not found'});
+        return res.status(404).json({error: 'Profile not found'});
     }
 
     res.status(200).json(profile);

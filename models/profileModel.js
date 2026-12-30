@@ -16,12 +16,10 @@ const findAll = async (title) => {
 };
 
 const findById = async (id) => {
-    if  (id && id != '') {
-        const result = await pool.query(
-            'SELECT * FROM profiles WHERE id = $1', [id]
+    const result = await pool.query(
+        'SELECT * FROM profiles WHERE id = $1', [id]
         );
-        return result.rows[0];
-    }
+    return result.rows[0];
 };
 
 const create = async ({ name, email, professional_title, bio }) => {
