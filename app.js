@@ -1,5 +1,6 @@
 const express = require('express');
 const profileRoutes = require('./routes/profileRoutes');
+const pool = require('./config/db');
 const app = express();
 
 const PORT = process.env.PORT || 3000;
@@ -25,6 +26,26 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: 'Internal Server Error' });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server started on port ${PORT}`);
-})
+const startServer = async () => {
+    try {
+        const result = await pool.query('SELECT current_database() as db')
+        const dbName = result.rows[0].db;
+
+        if (dbName !== "portfolio_db") {
+            console.error(`Wrong database: ${dbName}. Expected database: portfolio_db`);
+            process.exit(1);
+        }
+
+        console.log(`Connected to database: ${dbName}`);
+
+        app.listen(PORT, () => {
+            console.log(`Server started on port ${PORT}`);
+        })
+    } catch (error) {
+        console.error(`Could not connect to database ${error.code || error.message} | Check if PostgreSQL is running and values in .env are correct`);
+        process.exit(1);
+    }
+}
+
+
+startServer();

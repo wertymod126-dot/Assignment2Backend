@@ -1,28 +1,28 @@
 const Profile = require('../models/profileModel');
 
-const getAllProfiles = (req, res) => {
-    res.status(200).json(Profile.findAll());
+const getAllProfiles = async (req, res) => {
+    const profiles = await Profile.findAll(req.query.title);
+    res.status(200).json(profiles);
 };
 
-const getProfileById = (req, res) => {
-    const id = Number(req.params.id);
-    const profile = Profile.findById(id);
-
+const getProfileById = async (req, res) => {
+    const id = req.params.id;
+    const profile =  await Profile.findById(id);
     if (!profile) {
-        return res.status(404).json({ error: 'Profile Not Found' });
+        res.status(404).json({error: 'Profile not found'});
     }
 
     res.status(200).json(profile);
 }
 
-const createProfile = (req, res) => {
-    const profile = Profile.create(req.body);
+const createProfile = async (req, res) => {
+    const profile = await Profile.create(req.body);
     res.status(201).json(profile);
 }
 
-const updateProfile = (req, res) => {
+const updateProfile = async (req, res) => {
     const id = Number(req.params.id);
-    const profile = Profile.update(id, req.body);
+    const profile = await Profile.update(id, req.body);
 
     if (!profile) {
         return res.status(404).json({ error: 'Profile Not Found' });
@@ -31,14 +31,17 @@ const updateProfile = (req, res) => {
     res.status(200).json(profile);
 }
 
-const removeProfile = (req, res) => {
+const removeProfile = async (req, res) => {
     const id = Number(req.params.id);
-    const deleted = Profile.remove(id);
+    const deleted = await Profile.remove(id);
 
     if (!deleted) {
         return res.status(404).json({ error: 'Profile Not Found' });
     }
-    res.status(200).json({ message: 'Profile Deleted' });
+
+    res.status(204).end();
 }
+
+
 
 module.exports = { getProfileById, getAllProfiles, createProfile, updateProfile, removeProfile };
