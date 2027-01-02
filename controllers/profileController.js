@@ -6,8 +6,8 @@ const getAllProfiles = async (req, res) => {
 };
 
 const getProfileById = async (req, res) => {
-    const id = req.params.id;
-    const profile =  await Profile.findById(id);
+    const id = Number(req.params.id);
+    const profile = await Profile.findById(id);
     if (!profile) {
         return res.status(404).json({error: 'Profile not found'});
     }
